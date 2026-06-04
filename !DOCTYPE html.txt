@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Someone Special ❤️</title>
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    text-align:center;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    overflow:hidden;
+}
+
+.container{
+    margin-top:120px;
+}
+
+h1{
+    color:white;
+    font-size:3em;
+}
+
+p{
+    color:white;
+    font-size:1.3em;
+}
+
+button{
+    padding:15px 30px;
+    font-size:20px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    margin:10px;
+}
+
+#yes{
+    background:#4CAF50;
+    color:white;
+}
+
+#no{
+    background:#f44336;
+    color:white;
+    position:absolute;
+}
+
+.heart{
+    position:absolute;
+    color:red;
+    animation:float 5s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+    }
+    to{
+        transform:translateY(-100px);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Hey  [SAKSHI] ❤️</h1>
+    <p>You make my day better every time we talk. i really like you and I'd live to be more than friends.</p>
+    <p>I have something important to ask...</p>
+    <h2>Will you be my girlfriend? 💖</h2>
+
+    <button id="yes" onclick="accepted()">Yes ❤️</button>
+    <button id="no">No 😅</button>
+</div>
+
+<script>
+function accepted(){
+    document.body.innerHTML =
+    `<div style="margin-top:150px">
+        <h1 style="color:white;font-size:60px">
+        Yay! ❤️✨
+        </h1>
+        <p style="color:white;font-size:30px">
+         I can't promise perfection , but i can promise honesty , loyalty , and that I'll always try to make you feel valued and appreciated  
+        </p>
+    </div>`;
+}
+
+const noBtn = document.getElementById("no");
+
+noBtn.addEventListener("mouseover", () => {
+    noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+    noBtn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+});
+
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.fontSize = (20 + Math.random()*30) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
